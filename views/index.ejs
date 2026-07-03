@@ -1,155 +1,366 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NexBuy - Login / Register</title>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <title>NexBuy - Premium E-commerce</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fustat:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
   <style>
+    :root {
+      --font-schibsted: 'Schibsted Grotesk', sans-serif;
+      --font-inter: 'Inter', sans-serif;
+      --font-fustat: 'Fustat', sans-serif;
+      --font-noto: 'Noto Sans', sans-serif;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Outfit', sans-serif;
     }
+
     body {
-      background: linear-gradient(135deg, #0f172a, #1e293b);
-      color: #f8fafc;
+      background-color: #000;
+      color: #000;
       min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .video-background {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 115vw;
+      height: 115vh;
+      object-fit: cover;
+      object-position: center top;
+      z-index: -1;
+      opacity: 0;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 120px;
+      width: 100%;
+    }
+
+    .logo {
+      font-family: var(--font-schibsted);
+      font-weight: 600;
+      font-size: 24px;
+      letter-spacing: -1.44px;
+      color: #000;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-family: var(--font-schibsted);
+      font-weight: 500;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+      color: #000;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 16px;
+    }
+
+    .btn-signup,
+    .btn-login {
+      font-family: var(--font-schibsted);
+      font-weight: 500;
+      font-size: 16px;
+      height: 40px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-signup {
+      background: transparent;
+      color: #000;
+      width: 82px;
+    }
+
+    .btn-login {
+      background: #000;
+      color: #fff;
+      width: 101px;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-login:hover {
+      opacity: 0.8;
+    }
+
+    .hero-container {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      margin-top: -50px;
+      padding-top: 60px;
+      padding-left: 120px;
+      padding-right: 120px;
     }
-    .container {
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      background: #f8f8f8;
+      border-radius: 20px;
+      padding: 4px 12px 4px 4px;
+      font-family: var(--font-inter);
+      font-size: 14px;
+      color: #000;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      margin-bottom: 34px;
+    }
+
+    .badge-dark {
+      background: #0e1311;
+      color: #fff;
+      border-radius: 16px;
+      padding: 4px 10px;
+      margin-right: 8px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    h1 {
+      font-family: var(--font-fustat);
+      font-weight: 700;
+      font-size: 80px;
+      letter-spacing: -4.8px;
+      line-height: 1;
+      color: #000;
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .subtitle {
+      font-family: var(--font-fustat);
+      font-weight: 500;
+      font-size: 20px;
+      letter-spacing: -0.4px;
+      color: #505050;
+      text-align: center;
+      max-width: 736px;
+      width: 542px;
+      margin-bottom: 44px;
+    }
+
+    .auth-box {
+      width: 100%;
+      max-width: 728px;
+      min-height: 200px;
+      background: rgba(0, 0, 0, 0.24);
+      backdrop-filter: blur(16px);
+      border-radius: 18px;
+      padding: 24px;
       display: flex;
       gap: 2rem;
-      background: rgba(255, 255, 255, 0.05);
-      padding: 3rem;
-      border-radius: 24px;
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-      animation: fadeIn 0.8s ease-out;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .panel {
-      width: 320px;
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-    .divider {
-      width: 1px;
-      background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.2), transparent);
-    }
-    h2 {
-      font-size: 1.8rem;
-      font-weight: 600;
-      background: linear-gradient(to right, #38bdf8, #818cf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 0.5rem;
-    }
-    .input-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-    input {
-      background: rgba(0, 0, 0, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 0.8rem 1rem;
-      border-radius: 8px;
       color: #fff;
-      font-size: 1rem;
-      outline: none;
-      transition: all 0.3s ease;
     }
-    input:focus {
-      border-color: #38bdf8;
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+
+    .auth-form {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    button {
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
-      color: white;
+
+    .auth-form h3 {
+      font-family: var(--font-schibsted);
+      font-weight: 600;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .glass-input {
+      background: #fff;
       border: none;
-      padding: 0.8rem;
-      border-radius: 8px;
-      font-size: 1rem;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-family: var(--font-inter);
+      font-size: 16px;
+      color: #000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      outline: none;
+    }
+
+    .glass-input::placeholder {
+      color: rgba(0, 0, 0, 0.6);
+    }
+
+    .submit-btn {
+      background: #000;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-family: var(--font-schibsted);
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.3s ease;
-      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
-    button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 20px -10px rgba(56, 189, 248, 0.5);
-    }
-    button:active {
-      transform: translateY(0);
-    }
+
     .flash {
       position: absolute;
-      top: 2rem;
+      top: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
       background: rgba(239, 68, 68, 0.2);
       border: 1px solid rgba(239, 68, 68, 0.5);
       color: #fca5a5;
       padding: 1rem 2rem;
       border-radius: 8px;
-      animation: slideDown 0.5s ease-out;
-    }
-    @keyframes slideDown {
-      from { top: -2rem; opacity: 0; }
-      to { top: 2rem; opacity: 1; }
     }
   </style>
 </head>
+
 <body>
-  <% if(error && error.length > 0) { %>
-    <% error.forEach(function(msg) { %>
-      <div class="flash">
-        <%= msg %>
+
+  <video id="heroVideo" class="video-background" muted playsinline>
+    <source
+      src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260329_050842_be71947f-f16e-4a14-810c-06e83d23ddb5.mp4"
+      type="video/mp4">
+  </video>
+
+  <% if(error && error.length> 0) { %>
+    <div class="flash">
+      <% error.forEach(function(msg) { %>
+        <%= msg %><br>
+          <% }) %>
+    </div>
+    <% } %>
+
+      <nav>
+        <a href="#" class="logo">NexBuy</a>
+        <div class="nav-links">
+      <a href="/shop">Shop</a>
+      <a href="/cart">Cart</a>
+      <a href="/owners/admin">Admin Panel</a>
+    </div>
+        <div class="nav-actions">
+          <button class="btn-signup">Sign Up</button>
+          <button class="btn-login">Log In</button>
+        </div>
+      </nav>
+
+      <div class="hero-container">
+        <div class="badge">
+          <span class="badge-dark">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+            New
+          </span>
+          Discover what's possible
+        </div>
+
+        <h1>Welcome to NexBuy</h1>
+        <p class="subtitle">Join the premium marketplace today. Discover exclusive products, manage your cart, and enjoy
+          seamless shopping right away.</p>
+
+        <div class="auth-box">
+          <form class="auth-form" action="/users/login" method="POST">
+            <h3>Log In</h3>
+            <input type="email" name="email" class="glass-input" placeholder="Email Address..." required>
+            <input type="password" name="password" class="glass-input" placeholder="Password..." required>
+            <button type="submit" class="submit-btn">
+              Log In
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="m5 12 7-7 7 7" />
+                <path d="M12 19V5" />
+              </svg>
+            </button>
+          </form>
+
+          <form class="auth-form" action="/users/register" method="POST"
+            style="border-left: 1px solid rgba(255,255,255,0.2); padding-left: 2rem;">
+            <h3>Sign Up</h3>
+            <input type="text" name="fullname" class="glass-input" placeholder="Full Name..." required>
+            <input type="email" name="email" class="glass-input" placeholder="Email Address..." required>
+            <input type="password" name="password" class="glass-input" placeholder="Password..." required>
+            <button type="submit" class="submit-btn" style="background: rgba(90,225,76,0.89); color: #000;">
+              Create Account
+            </button>
+          </form>
+        </div>
       </div>
-    <% }) %>
-  <% } %>
 
-  <div class="container">
-    <div class="panel">
-      <h2>Welcome Back</h2>
-      <p style="color: #94a3b8; font-size: 0.9rem; margin-top: -1rem;">Login to continue your shopping.</p>
-      <form action="/users/login" method="POST" style="display: flex; flex-direction: column; gap: 1rem;">
-        <div class="input-group">
-          <input type="email" name="email" placeholder="Email Address" required>
-        </div>
-        <div class="input-group">
-          <input type="password" name="password" placeholder="Password" required>
-        </div>
-        <button type="submit">Log In</button>
-      </form>
-    </div>
+      <script>
+        const video = document.getElementById('heroVideo');
+        let fadeAnimationFrame;
+        let fadingOutRef = false;
 
-    <div class="divider"></div>
+        function fade(targetOpacity, duration) {
+          cancelAnimationFrame(fadeAnimationFrame);
+          const startOpacity = parseFloat(video.style.opacity) || 0;
+          const startTime = performance.now();
 
-    <div class="panel">
-      <h2>Create Account</h2>
-      <p style="color: #94a3b8; font-size: 0.9rem; margin-top: -1rem;">Join NexBuy and discover more.</p>
-      <form action="/users/register" method="POST" style="display: flex; flex-direction: column; gap: 1rem;">
-        <div class="input-group">
-          <input type="text" name="fullname" placeholder="Full Name" required>
-        </div>
-        <div class="input-group">
-          <input type="email" name="email" placeholder="Email Address" required>
-        </div>
-        <div class="input-group">
-          <input type="password" name="password" placeholder="Password" required>
-        </div>
-        <button type="submit">Sign Up</button>
-      </form>
-    </div>
-  </div>
+          function animate(time) {
+            const elapsed = time - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            video.style.opacity = startOpacity + (targetOpacity - startOpacity) * progress;
+
+            if (progress < 1) {
+              fadeAnimationFrame = requestAnimationFrame(animate);
+            }
+          }
+          fadeAnimationFrame = requestAnimationFrame(animate);
+        }
+
+        video.addEventListener('loadeddata', () => {
+          video.play();
+          fade(1, 250);
+        });
+
+        video.addEventListener('timeupdate', () => {
+          const remainingTime = video.duration - video.currentTime;
+          if (remainingTime <= 0.55 && !fadingOutRef) {
+            fadingOutRef = true;
+            fade(0, 250);
+          }
+        });
+
+        video.addEventListener('ended', () => {
+          video.style.opacity = 0;
+          setTimeout(() => {
+            video.currentTime = 0;
+            video.play();
+            fadingOutRef = false;
+            fade(1, 250);
+          }, 100);
+        });
+
+        video.play().catch(e => console.log('Autoplay prevented'));
+      </script>
 </body>
+
 </html>

@@ -1,77 +1,176 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NexBuy - Shop</title>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fustat:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Outfit', sans-serif;
+    :root {
+      --font-schibsted: 'Schibsted Grotesk', sans-serif;
+      --font-inter: 'Inter', sans-serif;
+      --font-fustat: 'Fustat', sans-serif;
     }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
     body {
-      background: #0f172a;
-      color: #f8fafc;
+      background: #000;
+      color: #fff;
       min-height: 100vh;
-      padding: 2rem;
+      overflow-x: hidden;
     }
 
-    header {
+    /* Premium Navigation */
+    nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 3rem;
-      padding-bottom: 1rem;
+      padding: 16px 120px;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
-
-    h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      background: linear-gradient(to right, #38bdf8, #818cf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .logout {
-      color: #f8fafc;
+    .logo {
+      font-family: var(--font-schibsted);
+      font-weight: 600;
+      font-size: 24px;
+      letter-spacing: -1.44px;
+      color: #fff;
       text-decoration: none;
-      padding: 0.5rem 1rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+    .nav-links a {
+      font-family: var(--font-schibsted);
+      font-weight: 500;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: opacity 0.2s ease;
+    }
+    .nav-links a:hover { opacity: 0.7; }
+    
+    .nav-actions {
+      display: flex;
+      gap: 16px;
+    }
+    .btn-cart {
       background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-family: var(--font-schibsted);
+      font-weight: 500;
+      font-size: 16px;
+      padding: 0 20px;
+      height: 40px;
+      border: 1px solid rgba(255,255,255,0.2);
       border-radius: 8px;
-      transition: background 0.2s;
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .btn-cart:hover { background: rgba(255,255,255,0.2); }
+    
+    .btn-logout {
+      background: #fff;
+      color: #000;
+      font-family: var(--font-schibsted);
+      font-weight: 500;
+      font-size: 16px;
+      width: 101px;
+      height: 40px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.2s ease;
+    }
+    .btn-logout:hover { opacity: 0.8; }
+
+    /* Flash Messages */
+    .flash-container {
+      position: absolute;
+      top: 80px; left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .flash {
+      background: rgba(34, 197, 94, 0.2);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      color: #86efac;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-family: var(--font-inter);
+      font-size: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      animation: slideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .logout:hover {
-      background: rgba(255, 255, 255, 0.2);
+    /* Products Grid */
+    .products-container {
+      padding: 60px 120px;
     }
-
+    .page-title {
+      font-family: var(--font-fustat);
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -2px;
+      margin-bottom: 40px;
+    }
+    
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 2rem;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 32px;
     }
 
     .product-card {
-      border-radius: 20px;
+      border-radius: 24px;
       overflow: hidden;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
       position: relative;
     }
 
     .product-card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255,255,255,0.1);
     }
 
     .image-container {
       width: 100%;
-      height: 250px;
+      height: 280px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -82,79 +181,104 @@
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
-      filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.3));
+      filter: drop-shadow(0 15px 20px rgba(0, 0, 0, 0.4));
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .product-card:hover .image-container img {
+      transform: scale(1.05);
     }
 
     .product-info {
-      padding: 1.5rem;
+      padding: 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
+    .product-details h3 {
+      font-family: var(--font-schibsted);
+      font-weight: 600;
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+    .product-details p {
+      font-family: var(--font-inter);
+      font-weight: 500;
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
     .add-to-cart {
-      background: rgba(0, 0, 0, 0.2);
+      background: rgba(0, 0, 0, 0.15);
       border: 1px solid rgba(255, 255, 255, 0.2);
-      width: 40px;
-      height: 40px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: all 0.2s;
+      text-decoration: none;
+      font-size: 24px;
+      font-weight: 300;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .add-to-cart:hover {
       background: #fff;
-      color: #000;
+      color: #000 !important;
+      transform: rotate(90deg);
     }
   </style>
 </head>
 
 <body>
-  <header>
-    <h1>NexBuy</h1>
-    <div style="display: flex; gap: 1rem;">
-      <a href="/cart" class="logout" style="background: rgba(56, 189, 248, 0.2); color: #38bdf8;">Cart</a>
-      <a href="/users/logout" class="logout">Logout</a>
+  <nav>
+    <a href="/shop" class="logo">NexBuy</a>
+    <div class="nav-links">
+      <a href="/shop">Shop</a>
+      <a href="/cart">Cart</a>
+      <a href="/owners/admin">Admin Panel</a>
     </div>
-  </header>
-  
-  <% if(success && success.length > 0) { %>
-    <div style="position: absolute; top: 2rem; left: 50%; transform: translateX(-50%); background: rgba(34, 197, 94, 0.2); border: 1px solid rgba(34, 197, 94, 0.5); color: #86efac; padding: 1rem 2rem; border-radius: 8px; z-index: 100;">
+    <div class="nav-actions">
+      <a href="/cart" class="btn-cart">Cart</a>
+      <a href="/users/logout" class="btn-logout">Logout</a>
+    </div>
+  </nav>
+
+  <div class="flash-container">
+    <% if(success && success.length > 0) { %>
       <% success.forEach(function(msg) { %>
-        <%= msg %><br>
+        <div class="flash"><%= msg %></div>
       <% }) %>
-    </div>
-  <% } %>
+    <% } %>
+  </div>
 
-  <div class="products-grid">
-    <% products.forEach(function(product) { %>
-      <div class="product-card" style="background-color: <%= product.bgcolor %>;">
-        <div class="image-container">
-          <img src="data:image/jpeg;base64,<%= product.image.toString('base64') %>" alt="<%= product.name %>">
-        </div>
-        <div class="product-info" style="background-color: <%= product.panelcolor %>; color: <%= product.textcolor %>;">
-          <div>
-            <h3 style="font-weight: 500; font-size: 1.1rem;">
-              <%= product.name %>
-            </h3>
-            <p style="font-weight: 600; margin-top: 0.2rem;">₹ <%= product.price - product.discount %>
-            </p>
+  <div class="products-container">
+    <h1 class="page-title">Discover Products</h1>
+    
+    <div class="products-grid">
+      <% products.forEach(function(product) { %>
+        <div class="product-card" style="background-color: <%= product.bgcolor %>;">
+          <div class="image-container">
+            <img src="data:image/jpeg;base64,<%= product.image.toString('base64') %>" alt="<%= product.name %>">
           </div>
-          <a href="/addtocart/<%= product._id %>" class="add-to-cart" style="color: <%= product.textcolor %>; text-decoration: none;">
-            +
-          </a>
+          <div class="product-info" style="background-color: <%= product.panelcolor %>; color: <%= product.textcolor %>;">
+            <div class="product-details">
+              <h3><%= product.name %></h3>
+              <p>₹ <%= product.price - product.discount %></p>
+            </div>
+            <a href="/addtocart/<%= product._id %>" class="add-to-cart" style="color: <%= product.textcolor %>;">
+              +
+            </a>
+          </div>
         </div>
-      </div>
       <% }) %>
 
-        <% if(products.length===0) { %>
-          <p style="color: #94a3b8; grid-column: 1 / -1; text-align: center; margin-top: 2rem;">No products available.
-            Admins can add them from the admin panel.</p>
-          <% } %>
+      <% if(products.length === 0) { %>
+        <p style="color: #505050; grid-column: 1 / -1; text-align: center; margin-top: 2rem; font-family: var(--font-inter);">No products available right now. Check back later!</p>
+      <% } %>
+    </div>
   </div>
 </body>
-
 </html>

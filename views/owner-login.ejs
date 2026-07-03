@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexBuy - Owner Login</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fustat:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --font-schibsted: 'Schibsted Grotesk', sans-serif;
+      --font-inter: 'Inter', sans-serif;
+      --font-fustat: 'Fustat', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      background-color: #050505;
+      color: #fff;
+      min-height: 100vh;
+      font-family: var(--font-inter);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .auth-box {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    h1 {
+      font-family: var(--font-fustat);
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: -1.2px;
+      text-align: center;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #a0a0a0;
+      font-size: 14px;
+      margin-top: -16px;
+    }
+    
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .glass-input {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-family: var(--font-inter);
+      font-size: 16px;
+      color: #fff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .glass-input:focus { border-color: rgba(255,255,255,0.3); }
+    .glass-input::placeholder { color: rgba(255,255,255,0.4); }
+    
+    .submit-btn {
+      background: #fff;
+      color: #000;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-family: var(--font-schibsted);
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .submit-btn:hover { transform: scale(1.02); opacity: 0.9; }
+
+    .flash {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-box">
+    <h1>Owner Portal</h1>
+    <p class="subtitle">Secure access to NexBuy Admin</p>
+
+    <% if(error && error.length > 0) { %>
+      <div class="flash">
+        <% error.forEach(function(msg) { %>
+          <%= msg %><br>
+        <% }) %>
+      </div>
+    <% } %>
+
+    <form class="auth-form" action="/owners/login" method="POST">
+      <input type="email" name="email" class="glass-input" placeholder="Owner Email..." required>
+      <input type="password" name="password" class="glass-input" placeholder="Password..." required>
+      <button type="submit" class="submit-btn">Login to Dashboard</button>
+    </form>
+  </div>
+
+</body>
+</html>
