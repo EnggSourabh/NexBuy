@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexBuy - Your Cart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Outfit', sans-serif; }
+    body { background: #0f172a; color: #f8fafc; min-height: 100vh; padding: 2rem; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    h1 { font-size: 2rem; font-weight: 700; background: linear-gradient(to right, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .back-link { color: #38bdf8; text-decoration: none; font-weight: 500; }
+    
+    .cart-container { display: flex; gap: 3rem; max-width: 1200px; margin: 0 auto; align-items: flex-start; }
+    
+    .cart-items { flex: 2; display: flex; flex-direction: column; gap: 1.5rem; }
+    .cart-item {
+      display: flex; gap: 1.5rem; background: rgba(255,255,255,0.05); padding: 1.5rem;
+      border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); align-items: center;
+    }
+    .item-image { width: 120px; height: 120px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+    .item-image img { max-width: 90%; max-height: 90%; object-fit: contain; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3)); }
+    .item-details h3 { font-size: 1.3rem; font-weight: 600; margin-bottom: 0.5rem; }
+    
+    .bill-panel {
+      flex: 1; background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.1); position: sticky; top: 2rem;
+    }
+    .bill-panel h3 { font-size: 1.4rem; margin-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem; }
+    .bill-row { display: flex; justify-content: space-between; margin-bottom: 1rem; color: #cbd5e1; }
+    .bill-total { display: flex; justify-content: space-between; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 1.3rem; font-weight: 700; color: #fff; }
+    
+    .checkout-btn {
+      width: 100%; background: linear-gradient(135deg, #38bdf8, #818cf8); color: white;
+      border: none; padding: 1rem; border-radius: 8px; font-weight: 600; cursor: pointer;
+      margin-top: 1.5rem; transition: transform 0.2s; font-size: 1.1rem;
+    }
+    .checkout-btn:hover { transform: translateY(-2px); }
+    .empty-cart { text-align: center; color: #94a3b8; margin-top: 3rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Your Cart</h1>
+    <a href="/shop" class="back-link">&larr; Back to Shop</a>
+  </header>
+  
+  <% if(user.cart.length > 0) { %>
+    <div class="cart-container">
+      <div class="cart-items">
+        <% user.cart.forEach(function(item) { %>
+          <div class="cart-item">
+            <div class="item-image" style="background-color: <%= item.bgcolor %>;">
+              <img src="data:image/jpeg;base64,<%= item.image.toString('base64') %>" alt="<%= item.name %>">
+            </div>
+            <div class="item-details" style="flex: 1;">
+              <h3><%= item.name %></h3>
+              <p style="color: #cbd5e1; font-size: 0.9rem; margin-bottom: 0.5rem;">Net Price: ₹<%= item.price %></p>
+              <h4 style="color: #38bdf8;">₹<%= item.price - item.discount %></h4>
+            </div>
+            <a href="/removefromcart/<%= item._id %>" style="color: #f87171; text-decoration: none; padding: 0.5rem 1rem; background: rgba(248, 113, 113, 0.1); border-radius: 8px; font-weight: 500; transition: background 0.2s;">Remove</a>
+          </div>
+        <% }) %>
+      </div>
+      
+      <div class="bill-panel">
+        <h3>Price Breakdown</h3>
+        <% 
+           let totalMrp = 0;
+           let totalDiscount = 0;
+           user.cart.forEach(i => { totalMrp += i.price; totalDiscount += i.discount; });
+        %>
+        <div class="bill-row">
+          <span>Total MRP</span>
+          <span>₹ <%= totalMrp %></span>
+        </div>
+        <div class="bill-row">
+          <span>Discount on MRP</span>
+          <span style="color: #4ade80;">- ₹ <%= totalDiscount %></span>
+        </div>
+        <div class="bill-row">
+          <span>Platform Fee</span>
+          <span>₹ 20</span>
+        </div>
+        <div class="bill-row">
+          <span>Shipping Fee</span>
+          <span style="color: #4ade80;">FREE</span>
+        </div>
+        
+        <div class="bill-total">
+          <span>Total Amount</span>
+          <span style="color: #38bdf8;">₹ <%= bill %></span>
+        </div>
+        
+        <button class="checkout-btn">Proceed to Checkout</button>
+      </div>
+    </div>
+  <% } else { %>
+    <div class="empty-cart">
+      <h2>Your cart is empty!</h2>
+      <p style="margin-top: 1rem;">Looks like you haven't added anything to your cart yet.</p>
+    </div>
+  <% } %>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Create Product</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Outfit', sans-serif; }
+    body { background: #0f172a; color: #f8fafc; min-height: 100vh; padding: 2rem; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; }
+    h1 { font-size: 2rem; font-weight: 600; background: linear-gradient(to right, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .container { max-width: 600px; margin: 0 auto; background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); }
+    .form-group { margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    label { font-size: 0.9rem; color: #cbd5e1; }
+    input { background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); padding: 0.8rem; border-radius: 8px; color: #fff; outline: none; }
+    input:focus { border-color: #38bdf8; }
+    input[type="file"] { padding: 0.5rem; }
+    .color-pickers { display: flex; gap: 1rem; }
+    .color-pickers input[type="color"] { width: 50px; height: 50px; padding: 0; border: none; border-radius: 8px; cursor: pointer; background: transparent; }
+    button { background: linear-gradient(135deg, #38bdf8, #818cf8); color: white; border: none; padding: 1rem; border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 1rem; transition: transform 0.2s; }
+    button:hover { transform: translateY(-2px); }
+    .flash { background: rgba(34, 197, 94, 0.2); border: 1px solid rgba(34, 197, 94, 0.5); color: #86efac; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Admin Panel</h1>
+    <a href="/shop" style="color: #38bdf8; text-decoration: none;">Go to Shop</a>
+  </header>
+  
+  <div class="container">
+    <% if(success && success.length > 0) { %>
+      <% success.forEach(function(msg) { %>
+        <div class="flash"><%= msg %></div>
+      <% }) %>
+    <% } %>
+    
+    <form action="/products/create" method="POST" enctype="multipart/form-data">
+      <div class="form-group">
+        <label>Product Image</label>
+        <input type="file" name="image" accept="image/*" required>
+      </div>
+      
+      <div class="form-group">
+        <label>Product Name</label>
+        <input type="text" name="name" placeholder="e.g. Premium Sneakers" required>
+      </div>
+
+      <div class="form-group" style="flex-direction: row; gap: 1rem;">
+        <div style="flex: 1;">
+          <label>Price</label>
+          <input type="number" name="price" placeholder="0" style="width: 100%;" required>
+        </div>
+        <div style="flex: 1;">
+          <label>Discount</label>
+          <input type="number" name="discount" placeholder="0" style="width: 100%;" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Theme Colors</label>
+        <div class="color-pickers">
+          <div>
+            <label style="font-size: 0.7rem; display:block;">Background</label>
+            <input type="color" name="bgcolor" value="#1e293b">
+          </div>
+          <div>
+            <label style="font-size: 0.7rem; display:block;">Panel</label>
+            <input type="color" name="panelcolor" value="#0f172a">
+          </div>
+          <div>
+            <label style="font-size: 0.7rem; display:block;">Text</label>
+            <input type="color" name="textcolor" value="#ffffff">
+          </div>
+        </div>
+      </div>
+
+      <button type="submit">Create Product</button>
+    </form>
+  </div>
+</body>
+</html>
