@@ -18,7 +18,11 @@ const indexRouter = require("./routes/index");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(helmet());
+app.use(
+  helmet({
+    contentSecurityPolicy: false,
+  })
+);
 app.use(mongoSanitize());
 app.use(cookieParser());
 app.use(
